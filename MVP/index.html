@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Aula de Clases VR</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+
+<body>
+    <a-scene>
+        <!-- 1. EL ENTORNO FÍSICO (LA ESTRUCTURA) -->
+        <!-- Suelo (piso de madera simulado por color) -->
+        <a-plane position="0 0 0" rotation="-90 0 0" width="12" height="16" color="#8B4513"></a-plane>
+        <!-- Techo -->
+        <a-plane position="0 4 0" rotation="90 0 0" width="12" height="16" color="#FFFFFF"></a-plane>
+
+        <!-- Paredes -->
+        <a-box position="0 2 -8" width="12" height="4" depth="0.1" color="#F5F5DC"></a-box> <!-- Fondo -->
+        <a-box position="0 2 8" width="12" height="4" depth="0.1" color="#F5F5DC"></a-box> <!-- Trasera -->
+        <a-box position="-6 2 0" width="0.1" height="4" depth="16" color="#F5F5DC"></a-box> <!-- Izquierda -->
+        <a-box position="6 2 0" width="0.1" height="4" depth="16" color="#F5F5DC"></a-box> <!-- Derecha -->
+
+        <!-- 2. MOBILIARIO DEL PROFESOR (AL FONDO) -->
+        <!-- Pizarra Verde -->
+        <a-box position="0 2.2 -7.9" width="6" height="2" depth="0.05" color="#006400"></a-box>
+        <!-- Escritorio del Profesor -->
+        <a-box position="0 0.5 -6" width="2.5" height="1" depth="1" color="#A0522D"></a-box>
+
+        <!-- 3. MOBILIARIO DE LOS ESTUDIANTES (FILAS Y COLUMNAS) -->
+        <!-- Definimos un pupitre genérico y lo repetimos manualmente -->
+        <!-- Usamos mixins si quisiéramos optimizar, pero para este ejemplo rápido las repetimos -->
+
+        <!-- Fila 1 (Cerca del profesor) -->
+        <a-box position="-2 0.4 -3" width="1.2" height="0.8" depth="0.7" color="#D2B48C"></a-box> <!-- Mesa -->
+        <a-box position="-2 0.25 -3.5" width="0.5" height="0.5" depth="0.5" color="#8B4513"></a-box>
+        <!-- Silla simplificada -->
+
+        <a-box position="2 0.4 -3" width="1.2" height="0.8" depth="0.7" color="#D2B48C"></a-box> <!-- Mesa -->
+        <a-box position="2 0.25 -3.5" width="0.5" height="0.5" depth="0.5" color="#8B4513"></a-box>
+
+        <!-- Fila 2 -->
+        <a-box position="-2 0.4 -1" width="1.2" height="0.8" depth="0.7" color="#D2B48C"></a-box>
+        <a-box position="-2 0.25 -1.5" width="0.5" height="0.5" depth="0.5" color="#8B4513"></a-box>
+
+        <a-box position="2 0.4 -1" width="1.2" height="0.8" depth="0.7" color="#D2B48C"></a-box>
+        <a-box position="2 0.25 -1.5" width="0.5" height="0.5" depth="0.5" color="#8B4513"></a-box>
+
+        <!-- Fila 3 -->
+        <a-box position="-2 0.4 1" width="1.2" height="0.8" depth="0.7" color="#D2B48C"></a-box>
+        <a-box position="-2 0.25 0.5" width="0.5" height="0.5" depth="0.5" color="#8B4513"></a-box>
+
+        <a-box position="2 0.4 1" width="1.2" height="0.8" depth="0.7" color="#D2B48C"></a-box>
+        <a-box position="2 0.25 0.5" width="0.5" height="0.5" depth="0.5" color="#8B4513"></a-box>
+
+        <!-- 4. ILUMINACIÓN Y CÁMARA -->
+        <!-- Luz ambiental suave -->
+        <a-entity light="type: ambient; color: #BBB; intensity: 0.6"></a-entity>
+        <!-- Luz direccional simulando una ventana invisible a la derecha -->
+        <a-entity light="type: directional; color: #FFF; intensity: 0.6" position="5 5 1"></a-entity>
+
+        <!-- Cámara: Posicionada como si el usuario estuviera de pie en el pasillo central -->
+        <a-entity position="0 1.6 3">
+            <a-camera look-controls></a-camera>
+        </a-entity>
+
+    </a-scene>
+</body>
+
+</html>
